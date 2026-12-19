@@ -1,0 +1,18 @@
+# Trained models
+*.keras
+*.h5
+
+# Dataset
+data/
+*.jpg
+*.jpeg
+*.png
+
+# Secrets
+.env
+kaggle.json
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
