@@ -81,3 +81,7 @@ DermaScan-AI/
 ## Disclaimer
 
 This project is developed for educational and research purposes only. It is not a clinically validated diagnostic system and must not be used as a substitute for professional medical advice or diagnosis.
+
+---
+
+**Project Status:** Under active development.
