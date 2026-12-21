@@ -1,0 +1,7 @@
+Metric,Phase 1,Phase 2
+Validation Accuracy,0.6653,0.6644
+Macro Precision,0.4739,0.5263
+Macro Recall,0.5948,0.6312
+Macro F1-Score,0.43,0.5094
+Weighted F1-Score,0.6914,0.6979
+Best Validation Loss,0.8887,0.865
