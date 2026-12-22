@@ -39,19 +39,53 @@ The project uses the HAM10000 dataset and TensorFlow/Keras to develop a multicla
 - Output: 7-class softmax classification
 - Framework: TensorFlow / Keras
 
-## Current Progress
+## Model Training & Experimental Results
 
-- [x] Dataset acquisition and verification
-- [x] Class distribution analysis
-- [x] Lesion-level training, validation and testing split
-- [x] Image preprocessing pipeline
-- [x] Class weight calculation
-- [x] Phase 1: Transfer learning
-- [ ] Phase 2: Fine-tuning
-- [ ] Model evaluation and performance metrics
-- [ ] Confusion matrix and classification report
-- [ ] Grad-CAM explainability
+The project uses **EfficientNetB0 with ImageNet pretrained weights** for seven-class skin lesion classification on the HAM10000 dataset.
+
+### Dataset Split
+
+A stratified, lesion-grouped split was implemented to prevent images belonging to the same lesion from appearing across different subsets.
+
+| Subset | Images | Percentage |
+|---|---:|---:|
+| Training | 8,013 | 80.01% |
+| Validation | 1,010 | 10.08% |
+| Testing | 992 | 9.91% |
+| **Total** | **10,015** | **100%** |
+
+### Training Experiments
+
+Two training phases were conducted:
+
+- **Phase 1 – Transfer Learning:** Frozen EfficientNetB0 backbone with a custom classification head.
+- **Phase 2 – Fine-Tuning:** Upper 30 backbone layers unfrozen, with Batch Normalization layers kept frozen and a learning rate of 0.00001.
+
+### Validation Results
+
+| Metric | Phase 1 | Phase 2 |
+|---|---:|---:|
+| Accuracy | 66.53% | 66.44% |
+| Macro Precision | 0.4739 | 0.5263 |
+| Macro Recall | 0.5948 | 0.6312 |
+| Macro F1-score | 0.4300 | **0.5094** |
+| Weighted F1-score | 0.6914 | 0.6979 |
+
+Phase 2 improved macro F1-score while maintaining comparable overall accuracy. This indicates better balanced classification performance across the seven classes, although performance on certain minority classes remains limited.
+
+### Current Progress
+
+- [x] HAM10000 dataset preparation and preprocessing
+- [x] Lesion-grouped train/validation/test split
+- [x] EfficientNetB0 transfer learning
+- [x] Fine-tuning experiments
+- [x] Phase-wise and class-wise validation comparisons
+- [ ] Confusion matrix and error analysis
+- [ ] Grad-CAM visual explanations
+- [ ] Final evaluation on the independent test set
 - [ ] Application development
+
+*Note: These are validation results, not final test results. This project is intended for educational and research purposes and is not a clinically validated diagnostic tool.*
 
 ## Tech Stack
 
